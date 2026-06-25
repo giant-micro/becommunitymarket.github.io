@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Food Trucks | Blue Earth Community Market</title>
+    <meta name="description" content="Get to know the food trucks that call the Ryno Food Lot home in Blue Earth, MN.">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VSB84R6QC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2VSB84R6QC');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f7f3ec;
+            --warm-white: #fdfaf5;
+            --brown-dark: #3b2a1a;
+            --brown-mid: #6b4c2a;
+            --brown-light: #a07850;
+            --green-dark: #3d5a2e;
+            --green-mid: #5a7a40;
+            --green-light: #8aaa6a;
+            --gold: #c8a04a;
+            --border: #c4a87a;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--brown-dark);
+            line-height: 1.7;
+        }
+
+        /* NAV */
+        .site-nav {
+            background-color: var(--brown-dark);
+            padding: 0 20px;
+        }
+
+        .nav-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 44px;
+            width: 44px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 8px 10px;
+            border-radius: 999px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--brown-mid);
+            color: var(--gold);
+        }
+
+        /* DROPDOWN MENU */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-toggle::after {
+            content: ' ▼';
+            font-size: 0.62rem;
+            margin-left: 6px;
+        }
+
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--brown-dark);
+            border: 1px solid var(--brown-mid);
+            border-radius: 4px;
+            min-width: 180px;
+            list-style: none;
+            padding: 8px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 200;
+        }
+
+        .nav-dropdown:hover .nav-dropdown-menu {
+            display: block;
+        }
+
+        .nav-dropdown-menu li {
+            margin: 0;
+        }
+
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 8px 16px;
+            border-radius: 0;
+            font-size: 0.85rem;
+        }
+
+        .nav-dropdown-menu a:hover {
+            background: var(--brown-mid);
+            color: var(--gold);
+        }
+
+        /* HERO (homepage only) */
+        .hero {
+            background: var(--brown-dark);
+            color: var(--cream);
+            text-align: center;
+            padding: 70px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('/assets/logo.jpg') center/cover no-repeat;
+            opacity: 0.06;
+        }
+
+        .hero-inner {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero img.hero-logo {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--cream);
+        }
+
+        .hero .hero-sub {
+            font-size: 1.15rem;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero .hero-desc {
+            font-size: 1.05rem;
+            color: #d4c9b8;
+            max-width: 520px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* MAIN CONTENT */
+        .site-main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* PAGE HEADER (non-hero pages) */
+        .page-header {
+            background: var(--brown-dark);
+            color: var(--cream);
+            padding: 42px 20px 36px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--cream);
+        }
+
+        .page-header p {
+            color: var(--gold);
+            margin-top: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        /* CARDS / SECTIONS */
+        .card {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--brown-dark);
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--brown-mid);
+            margin: 18px 0 8px;
+        }
+
+        .card p {
+            color: #4a3828;
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            color: #4a3828;
+        }
+
+        .card ul li {
+            margin-bottom: 6px;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green-mid);
+            margin-bottom: 6px;
+        }
+
+        /* 2-COL GRID */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--green-dark);
+            color: var(--cream);
+            border: 2px solid var(--green-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--green-mid);
+            border-color: var(--green-mid);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cream);
+            border: 2px solid var(--cream);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .btn-brown {
+            background: var(--brown-mid);
+            color: var(--cream);
+            border: 2px solid var(--brown-mid);
+        }
+
+        .btn-brown:hover {
+            background: var(--brown-dark);
+            border-color: var(--brown-dark);
+        }
+
+        /* DIVIDER */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 32px 0;
+        }
+
+        /* TAG */
+        .tag {
+            display: inline-block;
+            background: var(--green-light);
+            color: var(--brown-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        .tag-gold {
+            background: var(--gold);
+        }
+
+        /* BLOG POST LIST */
+        .post-list {
+            list-style: none;
+        }
+
+        .post-list li {
+            border-bottom: 1px solid var(--border);
+            padding: 22px 0;
+        }
+
+        .post-list li:last-child {
+            border-bottom: none;
+        }
+
+        .post-meta {
+            font-size: 0.82rem;
+            color: var(--brown-light);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 6px;
+        }
+
+        .post-list h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+
+        .post-list h3 a {
+            color: var(--brown-dark);
+            text-decoration: none;
+        }
+
+        .post-list h3 a:hover {
+            color: var(--green-dark);
+        }
+
+        .post-list p {
+            color: #5a4535;
+            font-size: 0.97rem;
+        }
+
+        /* CALENDAR TABLE */
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.97rem;
+        }
+
+        .calendar-table th {
+            background: var(--brown-dark);
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        .calendar-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: #4a3828;
+        }
+
+        .calendar-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .calendar-table tr:nth-child(even) td {
+            background: #f3ede3;
+        }
+
+        .calendar-table .market-date {
+            font-weight: 700;
+            color: var(--brown-dark);
+            white-space: nowrap;
+        }
+
+        .calendar-table .market-date-note {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--green-dark);
+            white-space: normal;
+        }
+
+        .calendar-table .openmic-link {
+            color: var(--green-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .calendar-table .openmic-link:hover {
+            text-decoration: underline;
+        }
+
+        .calendar-table .grand-opening {
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        /* MOBILE RESPONSIVE CALENDAR */
+        @media (max-width: 768px) {
+            .calendar-table {
+                font-size: 0.9rem;
+            }
+            
+            .calendar-table th,
+            .calendar-table td {
+                padding: 8px 10px;
+            }
+            
+            .calendar-table th:first-child,
+            .calendar-table td:first-child {
+                width: 140px;
+                min-width: 140px;
+            }
+            
+            .calendar-table th:last-child,
+            .calendar-table td:last-child {
+                width: 120px;
+                min-width: 120px;
+            }
+            
+            .calendar-table .market-date {
+                font-size: 0.85rem;
+                line-height: 1.3;
+            }
+
+            .calendar-table .market-date-note {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .calendar-table {
+                font-size: 0.8rem;
+            }
+            
+            .calendar-table th,
+            .calendar-table td {
+                padding: 6px 8px;
+            }
+            
+            .calendar-table th:first-child,
+            .calendar-table td:first-child {
+                width: 110px;
+                min-width: 110px;
+            }
+            
+            .calendar-table th:last-child,
+            .calendar-table td:last-child {
+                width: 100px;
+                min-width: 100px;
+            }
+            
+            .calendar-table .market-date {
+                font-size: 0.75rem;
+                line-height: 1.2;
+            }
+
+            .calendar-table .market-date-note {
+                font-size: 0.68rem;
+            }
+            
+            .tag {
+                font-size: 0.7rem;
+                padding: 3px 8px;
+                margin: 2px;
+            }
+        }
+
+        /* FACEBOOK SECTION */
+        .fb-section {
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .fb-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .fb-section p {
+            color: #4a3828;
+            margin-bottom: 20px;
+        }
+
+        .fb-embed-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* FORM */
+        .form-field {
+            margin-bottom: 20px;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: white;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.97rem;
+            color: var(--brown-dark);
+        }
+
+        .form-field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: 2px solid var(--green-mid);
+            border-color: var(--green-mid);
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--brown-light);
+            margin-top: 5px;
+        }
+
+        .form-submit {
+            margin-top: 10px;
+        }
+
+        /* HIGHLIGHT BOX */
+        .highlight-box {
+            background: var(--green-dark);
+            color: var(--cream);
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+        }
+
+        .highlight-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .highlight-box p {
+            color: #c8ddaa;
+        }
+
+        .highlight-box a {
+            color: var(--gold);
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--brown-dark);
+            color: var(--cream);
+            text-align: center;
+            padding: 36px 20px;
+            margin-top: 20px;
+        }
+
+        .site-footer p {
+            font-size: 0.92rem;
+            opacity: 0.85;
+            margin-bottom: 4px;
+        }
+
+        .site-footer .footer-links {
+            margin-top: 14px;
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .site-footer .footer-links a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .site-footer .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* HAMBURGER */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--cream);
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+
+        /* RESPONSIVE NAV */
+        @media (max-width: 640px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--brown-dark);
+                padding: 12px 20px 20px;
+                gap: 4px;
+                z-index: 100;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 0.95rem;
+                padding: 10px 14px;
+                border-radius: 4px;
+            }
+
+            /* Mobile dropdown */
+            .nav-dropdown-menu {
+                position: static;
+                display: none;
+                background: var(--brown-mid);
+                border: none;
+                box-shadow: none;
+                margin-left: 16px;
+                padding: 4px 0;
+            }
+
+            .nav-dropdown:hover .nav-dropdown-menu,
+            .nav-dropdown.open .nav-dropdown-menu {
+                display: block;
+            }
+
+            .nav-dropdown-toggle {
+                cursor: pointer;
+            }
+
+            .site-nav {
+                position: relative;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero img.hero-logo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <img src="/assets/logo.jpg" alt="Blue Earth Community Market logo">
+                <span class="nav-logo-text">Blue Earth<br>Community Market</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle menu" onclick="this.nextElementSibling.classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/" >Home</a></li>
+                <li><a href="/calendar/" >Calendar</a></li>
+                <li><a href="/news/" >News</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-dropdown-toggle">Vendors</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/vendor-spotlight/" >Vendor Spotlight</a></li>
+                        <li><a href="/vendors/" >Become a Vendor</a></li>
+                        <li><a href="/open-mic/" >Open Mic</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-dropdown-toggle">Ryno Community Lot</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/open-mic/" >Open Mic</a></li>
+                        <li><a href="/ryno-food-lot/" >Ryno Food Lot</a></li>
+                        <li><a href="/rynos-rockin-roll-in/" >Rockin' Roll-In</a></li>
+                        <li><a href="/hi-way-motorfest/" >Hi-Way Motorfest</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+    <h1>Meet the Food Trucks</h1>
+    <p>The trucks of the Ryno Food Lot</p>
+</div>
+
+<style>
+.truck-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+</style>
+
+<div class="site-main">
+
+    <!-- All vendors in alphabetical order -->
+    <div class="grid-2">
+
+        <!-- Angela's Egg Rolls -->
+        <div class="card">
+            <img src="/assets/trucks/angelas-egg-rolls.jpg" alt="Angela's Egg Roll food truck" class="truck-photo">
+            <div class="section-label">Asian Fusion</div>
+            <h2>Angela's Egg Rolls</h2>
+            <p style="margin-bottom: 12px;">Rolling in with fresh egg rolls, bubble tea, and pad thai! A delicious mix of Asian flavors coming to the Ryno Food Lot.</p>
+            <div class="pills">
+                <span class="tag">Egg Rolls</span>
+                <span class="tag">Bubble Tea</span>
+                <span class="tag">Pad Thai</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 10px;">507-221-0369</p>
+        </div>
+
+        <!-- 2 Sisters Eatery -->
+        <div class="card">
+            <img src="/assets/trucks/2-sisters-eatery.jpg" alt="2 Sisters Eatery logo" class="truck-photo">
+            <div class="section-label">Asian-Inspired Street Food</div>
+            <h2><a href="https://www.facebook.com/share/18GUPLUwMf/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">2 Sisters Eatery ↗</a></h2>
+            <p style="margin-bottom: 12px;">Wednesdays and select Saturdays.</p>
+            <div class="pills">
+                <span class="tag">Egg Rolls</span>
+                <span class="tag">Crab Rangoons</span>
+                <span class="tag">Pork Kabobs</span>
+                <span class="tag">Beef Broccoli</span>
+                <span class="tag">Orange Chicken</span>
+                <span class="tag">Fried Rice</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 10px;">Cash or card accepted ($1 fee). Gift certificates available.</p>
+        </div>
+
+        <!-- Bummy's BBQ -->
+        <div class="card">
+            <img src="/assets/trucks/bummys-bbq.jpg" alt="Bummy's BBQ food truck" class="truck-photo">
+            <div class="section-label">BBQ</div>
+            <h2><a href="https://www.bummysbbq.com" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">Bummy's BBQ ↗</a> &nbsp;<a href="https://www.facebook.com/share/1GXr44CKx8/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color: var(--brown-mid); font-size: 0.85rem; text-decoration: none;">Facebook ↗</a></h2>
+            <p style="margin-bottom: 12px;">BBQ out of Kiester, MN. First Tuesday of every month, April through September.</p>
+            <p style="font-size: 0.85rem; color: var(--brown-light);">507-383-0169 &nbsp;|&nbsp; Full menu at <a href="https://www.bummysbbq.com/menu" target="_blank" rel="noopener" style="color: var(--green-dark);">bummysbbq.com/menu</a></p>
+        </div>
+
+        <!-- Cheezers -->
+        <div class="card">
+            <img src="/assets/trucks/cheezers.jpg" alt="Cheezers food truck logo" class="truck-photo">
+            <div class="section-label">Comfort Food</div>
+            <h2><a href="https://www.facebook.com/share/1CZyABySqK/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">Cheezers ↗</a></h2>
+            <p style="margin-bottom: 12px;">A food truck built around one simple thing: cheesy comfort food. Tuesdays starting mid-May through September, plus special events.</p>
+            <div class="pills">
+                <span class="tag">Pizza</span>
+                <span class="tag">Grilled Cheese</span>
+                <span class="tag">Curds</span>
+            </div>
+        </div>
+
+
+
+        <!-- Hungry Boys -->
+        <div class="card">
+            <img src="/assets/trucks/hungry-boys.jpg" alt="Hungry Boys Taqueria food truck" class="truck-photo">
+            <div class="section-label">Mexican Taqueria</div>
+            <h2><a href="https://www.facebook.com/hungryboysiowa" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">Hungry Boys ↗</a></h2>
+            <p>Select dates including August 15 and September 5.</p>
+            <div class="pills" style="margin-top: 10px;">
+                <span class="tag">Tacos</span>
+                <span class="tag">Burritos</span>
+                <span class="tag">Quesadillas</span>
+                <span class="tag">Nachos</span>
+            </div>
+        </div>
+
+        <!-- Inspire Health & Wellness -->
+        <div class="card">
+            <img src="/assets/trucks/inspire.jpg" alt="Inspire Health and Wellness food truck" class="truck-photo">
+            <div class="section-label">Healthy &amp; Hearty</div>
+            <h2><a href="https://www.facebook.com/share/1C8aaBfsJr/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">Inspire Health &amp; Wellness ↗</a></h2>
+            <p style="margin-bottom: 12px;">Wraps, meals, and whole pizzas with a wellness focus. Select dates throughout the season.</p>
+            <div class="pills">
+                <span class="tag">Chicken Bacon Ranch Wrap</span>
+                <span class="tag">Steak Wrap</span>
+                <span class="tag">Grilled Mac Wrap</span>
+                <span class="tag">12" Pizzas</span>
+                <span class="tag">Reuben in a Bowl</span>
+                <span class="tag">Steak Bites</span>
+                <span class="tag">Cheesecake on a Stick</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 10px;">507-881-5548</p>
+        </div>
+
+        <!-- Kris Tacos -->
+        <div class="card">
+            <img src="/assets/trucks/kris-tacos.jpg" alt="Kris Tacos food truck" class="truck-photo">
+            <div class="section-label">Mexican Street Food</div>
+            <h2><a href="https://www.facebook.com/share/1AquB7sxYj/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">Kris Tacos ↗</a></h2>
+            <p style="margin-bottom: 12px;">Authentic Mexican street food. Mondays and Fridays all season long.</p>
+            <div class="pills">
+                <span class="tag">Tacos</span>
+                <span class="tag">Quesadillas</span>
+                <span class="tag">Burritos</span>
+                <span class="tag">Nachos</span>
+                <span class="tag">Tortas</span>
+                <span class="tag">Quesa Birra</span>
+                <span class="tag">Spiral Potato</span>
+                <span class="tag">Elote En Vaso</span>
+                <span class="tag">Mangonatas</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 10px;">507-525-8243 / 507-822-7319 &nbsp;|&nbsp; We take orders</p>
+        </div>
+
+        <!-- Sip Haus -->
+        <div class="card">
+            <img src="/assets/trucks/sip-haus.jpg" alt="Sip Haus mobile bar" class="truck-photo">
+            <div class="section-label">Drinks</div>
+            <h2><a href="https://www.facebook.com/profile.php?id=61587944709449" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">Sip Haus ↗</a></h2>
+            <p style="margin-bottom: 12px;">A mobile dirty soda and lemonade bar serving Southern Minnesota. Featured at Ryno's Rock N' Roll-Ins June 19.</p>
+            <div class="pills">
+                <span class="tag">Dirty Sodas</span>
+                <span class="tag">Lemonade</span>
+            </div>
+        </div>
+
+        <!-- The Lemon -->
+        <div class="card">
+            <img src="/assets/trucks/the-lemon.jpg" alt="The Lemon fresh squeezed lemonade truck" class="truck-photo">
+            <div class="section-label">Fresh Squeezed Lemonade</div>
+            <h2><a href="https://www.facebook.com/TheLemon1" target="_blank" rel="noopener" style="color: var(--brown-dark); text-decoration: none;">The Lemon ↗</a></h2>
+            <p style="margin-bottom: 12px;">Lemonade the way it's supposed to be! Featured at Ryno's Rock N' Roll-Ins May 29 and Hi Way Motorfest September 13.</p>
+            <div class="pills">
+                <span class="tag">Original</span>
+                <span class="tag">Strawberry</span>
+                <span class="tag">Raspberry</span>
+                <span class="tag">Mango</span>
+                <span class="tag">Watermelon</span>
+                <span class="tag">White Peach</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Special Events -->
+    <div class="card" style="background: var(--brown-dark); color: var(--cream);">
+        <div class="section-label" style="color: #c8a04a;">Special Events</div>
+        <h2 style="color: var(--cream); margin-bottom: 16px;">Ryno's Rock N' Roll-Ins</h2>
+        <p style="color: #c4b99a; margin-bottom: 16px;">Live music events at the Ryno Food Lot. Drive in style — side-by-sides, golf carts, and four-wheelers welcome. Bring a lawn chair and hang out. Music, machines, community.</p>
+        <p style="color: #c4b99a; margin-bottom: 8px;"><strong style="color: var(--cream);">May 29</strong> — The Lemon, Bummy's BBQ, Kris Tacos | Live Music: Morgan Dickman (6–9 PM)</p>
+        <p style="color: #c4b99a; margin-bottom: 20px;"><strong style="color: var(--cream);">June 19</strong> — Sip Haus, Cheezers | Live Music: Blue Dirt Road</p>
+        <h2 style="color: var(--cream); margin-bottom: 10px;">Hi Way Motorfest</h2>
+        <p style="color: #c4b99a;"><strong style="color: var(--cream);">September 13</strong> — The Lemon, Cheezers</p>
+    </div>
+
+    <div class="card" style="text-align: center;">
+        <p><a href="/ryno-food-lot/" style="color: var(--green-dark); font-weight: 700;">View the full food truck schedule &rarr;</a></p>
+    </div>
+
+</div>
+
+
+    <script>
+        // Mobile dropdown functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownToggles = document.querySelectorAll('.nav-dropdown-toggle');
+            dropdownToggles.forEach(function(dropdownToggle) {
+                dropdownToggle.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 640) {
+                        e.preventDefault();
+                        this.parentElement.classList.toggle('open');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <footer class="site-footer">
+        <p><strong>Blue Earth Community Market</strong></p>
+        <p>112 S Grove St, Blue Earth, Minnesota</p>
+        <p>Saturdays 10a–1p, May through October</p>
+        <div class="footer-links">
+            <a href="https://www.facebook.com/share/1BiTzAtMjP/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+            <a href="/vendors/">Vendor Signup</a>
+            <a href="/calendar/">Market Calendar</a>
+            <a href="mailto:info@blueearthcommunitymarket.com">info@blueearthcommunitymarket.com</a>
+        </div>
+    </footer>
+</body>
+</html>
